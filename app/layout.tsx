@@ -1,21 +1,9 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import LoadingScreen from "@/components/ui/LoadingScreen";
 import BackToTop from "@/components/ui/BackToTop";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Shiva Kumar Induri | GeoAI & Geoinformatics Specialist Portfolio",
@@ -59,12 +47,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark h-full scroll-smooth" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} min-h-full flex flex-col bg-[#030712] text-[#f8fafc] font-sans antialiased selection:bg-cyan-500/25 selection:text-white`}
+        className="min-h-full flex flex-col bg-[#030712] text-[#f8fafc] font-sans antialiased selection:bg-cyan-500/25 selection:text-white"
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          {/* Animated Loading Screen */}
-          <LoadingScreen />
-
           {/* Floating Glass Navbar */}
           <Navbar />
 

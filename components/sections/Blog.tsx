@@ -5,13 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import SectionTitle from "@/components/ui/SectionTitle";
 import GlowCard from "@/components/ui/GlowCard";
 import {
-  Newspaper,
   Calendar,
   ExternalLink,
-  BookOpen,
-  Sparkles,
-  Radio,
-  FileCheck,
   Maximize2,
   X,
 } from "lucide-react";
@@ -29,9 +24,18 @@ interface MediaItem {
 
 const mediaCoverage: MediaItem[] = [
   {
+    title: "2 JNTUH Students Win First Prize at Asian Conference on Remote Sensing",
+    source: "Deccan Chronicle",
+    excerpt: "Featured in Deccan Chronicle: Two final-year B.Tech Geoinformatics students from JNTU Hyderabad—Shiva Kumar Induri and M. Akhil Kumar—bagged the first prize at the 47th Asian Conference on Remote Sensing (ACRS 2026) in New Delhi in the ISRS-I-CON contest for 'Cool City AI', an open-source GeoAI and WebGIS platform mitigating Urban Heat Islands.",
+    date: "October 28, 2026",
+    type: "News Press",
+    link: "https://www.deccanchronicle.com/southern-states/telangana/2-jntuh-students-win-first-prize-at-asian-conference-on-remote-sensing-1999489",
+    color: "cyan",
+  },
+  {
     title: "జేఎన్‌టీయూ విద్యార్థులకు స్వర్ణపథకం — ‘కూల్ సిటీ ఏఐ’ (ACRS 2026)",
     source: "Eenadu (ఈనాడు) — Hyderabad Edition",
-    excerpt: "Prominently featured in Eenadu print edition (Page 9): Reports how JNTUH B.Tech Geoinformatics final year students Shiva Kumar Induri and M. Akhil Kumar won the 1st Place Gold Prize (₹25,000 cash award) at the 47th Asian Conference on Remote Sensing (ACRS 2026) in New Delhi for their innovation project ‘CoolCity AI’ in the ISRS I-CON contest.",
+    excerpt: "Prominently featured in Eenadu print edition: Reports how JNTUH B.Tech Geoinformatics final year students Shiva Kumar Induri and M. Akhil Kumar won the 1st Place Gold Prize (₹25,000 cash award) at the 47th Asian Conference on Remote Sensing (ACRS 2026) in New Delhi for their innovation project ‘CoolCity AI’ in the ISRS I-CON contest.",
     date: "October 19, 2026",
     type: "Print Press",
     link: "https://epaper.eenadu.net",
@@ -84,24 +88,6 @@ const mediaCoverage: MediaItem[] = [
     link: "https://jalshakti-ddws.gov.in",
     color: "blue",
   },
-  {
-    title: "FOSS United Developer Profile: Shiva Kumar Induri",
-    source: "FOSS United Community Registry",
-    excerpt: "Profiles alignment with open-source geospatial development (FOSS4G) utilizing tools like QGIS, PostGIS, GEE, and CesiumJS, highlighting JNTUH Digital Twin 3D flood simulations.",
-    date: "Feb 2026",
-    type: "Community Registry",
-    link: "https://fossunited.org",
-    color: "orange",
-  },
-  {
-    title: "Open Source Projects Repository (Shivakumarinduri19)",
-    source: "GitHub Open Source Registry",
-    excerpt: "Public source repositories tracking active builds for geospatial and AgriTech applications, including farmfriend-telangana-smartfarm and flood visualization suites.",
-    date: "Active",
-    type: "Source Registry",
-    link: "https://github.com/Shivakumarinduri19",
-    color: "purple",
-  },
 ];
 
 export default function Blog() {
@@ -109,129 +95,94 @@ export default function Blog() {
 
   return (
     <section id="blog" className="section-padding relative bg-[#070d1d] overflow-hidden">
-      <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
-
       <div className="section-container relative z-10">
         <SectionTitle
-          tag="Press & Spotlight"
+          tag="Press & Media"
           title="Media Coverage & Publications"
-          subtitle="Featured news articles, educational current affairs spotlights, official government gazettes, and open-source developer registries."
-          className="mb-10"
+          subtitle="Featured in leading newspapers, UN Mappers global news, and government conclaves."
+          className="mb-8"
         />
 
         {/* Media Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {mediaCoverage.map((post, i) => {
-            const glowColor =
-              post.color === "cyan"
-                ? "cyan"
-                : post.color === "emerald"
-                ? "emerald"
-                : post.color === "purple"
-                ? "purple"
-                : post.color === "orange"
-                ? "orange"
-                : post.color === "amber"
-                ? "orange"
-                : "blue";
-
-            return (
-              <motion.div
-                key={post.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="h-full flex flex-col"
-              >
-                <GlowCard
-                  glowColor={glowColor}
-                  className="p-6 flex flex-col justify-between h-full"
-                >
-                  <div className="space-y-4">
-                    {/* Header: Source and Type */}
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20 font-mono font-bold text-[10px] uppercase">
-                        {post.type}
-                      </span>
-                      <span className="flex items-center gap-1 text-slate-400 font-mono text-[11px]">
-                        <Calendar size={12} /> {post.date}
-                      </span>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <span className="text-[11px] uppercase tracking-wider font-bold text-cyan-300 font-mono block">
-                        {post.source}
-                      </span>
-                      <h3 className="font-bold text-white text-base leading-snug tracking-tight hover:text-cyan-300 transition-colors">
-                        {post.title}
-                      </h3>
-                      <p className="text-slate-300 text-xs sm:text-sm leading-relaxed line-clamp-4 pt-1">
-                        {post.excerpt}
-                      </p>
-
-                      {/* Image Thumbnail Preview if available */}
-                      {post.image && (
-                        <div className="pt-2">
-                          <button
-                            type="button"
-                            onClick={() => setActiveImage({ src: post.image!, title: post.title })}
-                            className="w-full group/img relative rounded-xl overflow-hidden border border-amber-400/30 bg-black/40 aspect-[16/9] block text-left transition-all hover:border-amber-400/60 hover:shadow-[0_0_20px_rgba(245,158,11,0.2)]"
-                          >
-                            <img
-                              src={post.image}
-                              alt={post.title}
-                              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
-                              loading="lazy"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-90 group-hover/img:opacity-95 transition-opacity flex items-end p-2.5 justify-between">
-                              <span className="text-[11px] font-semibold text-amber-200 flex items-center gap-1.5 font-mono">
-                                <Maximize2 size={12} className="text-amber-400" /> Read Newspaper Clipping
-                              </span>
-                              <span className="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/30 font-mono">
-                                ఈనాడు Print
-                              </span>
-                            </div>
-                          </button>
-                        </div>
-                      )}
-                    </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {mediaCoverage.map((post, i) => (
+            <motion.div
+              key={post.title}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: i * 0.04 }}
+              className="h-full flex flex-col"
+            >
+              <GlowCard className="p-5 flex flex-col justify-between h-full">
+                <div className="space-y-3">
+                  {/* Header: Source and Type */}
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20 font-mono font-medium text-[10px] uppercase">
+                      {post.type}
+                    </span>
+                    <span className="flex items-center gap-1 text-slate-400 font-mono text-[11px]">
+                      <Calendar size={11} /> {post.date}
+                    </span>
                   </div>
 
-                  {/* Footer Link */}
-                  <div className="pt-6 space-y-4">
-                    <div className="h-px bg-white/[0.06]" />
-                    <div className="flex items-center justify-between text-xs pt-1">
-                      {post.image ? (
+                  <div className="space-y-1">
+                    <span className="text-[11px] uppercase tracking-wider font-semibold text-cyan-400 font-mono block">
+                      {post.source}
+                    </span>
+                    <h3 className="font-bold text-white text-sm sm:text-base leading-snug tracking-tight">
+                      {post.title}
+                    </h3>
+                    <p className="text-slate-300 text-xs sm:text-sm leading-relaxed line-clamp-3 pt-0.5">
+                      {post.excerpt}
+                    </p>
+
+                    {/* Image Thumbnail Preview if available */}
+                    {post.image && (
+                      <div className="pt-2">
                         <button
                           type="button"
                           onClick={() => setActiveImage({ src: post.image!, title: post.title })}
-                          className="inline-flex items-center gap-1.5 font-bold text-amber-400 hover:text-amber-300 transition-colors group/link cursor-pointer"
+                          className="w-full group/img relative rounded-xl overflow-hidden border border-white/10 bg-black/40 aspect-[16/9] block text-left transition-all hover:border-cyan-400/40"
                         >
-                          <span>View Newspaper Clip</span>
-                          <Maximize2 size={13} className="group-hover/link:scale-110 transition-transform" />
+                          <img
+                            src={post.image}
+                            alt={post.title}
+                            className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/img:scale-105"
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-2.5 justify-between">
+                            <span className="text-[11px] font-medium text-slate-200 flex items-center gap-1.5 font-mono">
+                              <Maximize2 size={11} className="text-cyan-400" /> Read Clipping
+                            </span>
+                            <span className="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">
+                              Print
+                            </span>
+                          </div>
                         </button>
-                      ) : (
-                        <a
-                          href={post.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-bold text-cyan-400 hover:text-cyan-300 transition-colors group/link"
-                        >
-                          <span>{post.type.includes("Registry") ? "View Registry" : "Read Full Coverage"}</span>
-                          <ExternalLink size={13} className="group-hover/link:translate-x-0.5 transition-transform" />
-                        </a>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
-                </GlowCard>
-              </motion.div>
-            );
-          })}
+                </div>
+
+                <div className="pt-4 mt-3 border-t border-white/[0.06] flex items-center justify-between">
+                  <a
+                    href={post.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
+                  >
+                    <span>Read Source</span>
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+              </GlowCard>
+            </motion.div>
+          ))}
         </div>
       </div>
 
-      {/* Lightbox / Modal for Newspaper Clipping */}
+      {/* Lightbox Modal */}
       <AnimatePresence>
         {activeImage && (
           <motion.div
@@ -239,41 +190,32 @@ export default function Blog() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveImage(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
           >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
+            <div
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full max-h-[90vh] bg-[#09152e] border border-amber-400/40 rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(245,158,11,0.25)] flex flex-col"
+              className="relative max-w-3xl w-full bg-[#09152e] border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
             >
-              {/* Modal Header */}
-              <div className="flex items-center justify-between p-4 border-b border-white/10 bg-[#060c1c]">
-                <div className="flex items-center gap-2">
-                  <Newspaper size={16} className="text-amber-400" />
-                  <h4 className="text-sm font-bold text-white tracking-tight line-clamp-1">
-                    {activeImage.title}
-                  </h4>
-                </div>
+              <div className="flex items-center justify-between p-3.5 border-b border-white/10 bg-[#060c1c]">
+                <h4 className="text-xs font-bold text-white truncate">
+                  {activeImage.title}
+                </h4>
                 <button
                   type="button"
                   onClick={() => setActiveImage(null)}
-                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+                  className="p-1 rounded-lg text-slate-400 hover:text-white transition-colors"
                 >
-                  <X size={18} />
+                  <X size={16} />
                 </button>
               </div>
-
-              {/* Modal Image */}
-              <div className="p-3 sm:p-4 overflow-auto flex items-center justify-center bg-black/50">
+              <div className="p-3 overflow-auto flex items-center justify-center bg-black/40">
                 <img
                   src={activeImage.src}
                   alt={activeImage.title}
                   className="max-h-[75vh] w-auto object-contain rounded-lg"
                 />
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

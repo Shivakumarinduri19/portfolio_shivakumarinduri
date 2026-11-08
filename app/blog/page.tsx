@@ -22,6 +22,15 @@ interface PostItem {
 
 const allPosts: PostItem[] = [
   {
+    title: "2 JNTUH Students Win First Prize at Asian Conference on Remote Sensing",
+    source: "Deccan Chronicle",
+    excerpt: "Featured in Deccan Chronicle: Two final-year B.Tech Geoinformatics students from JNTU Hyderabad—Shiva Kumar Induri and M. Akhil Kumar—bagged the first prize at the 47th Asian Conference on Remote Sensing (ACRS 2026) in New Delhi in the ISRS-I-CON contest for 'Cool City AI', an open-source GeoAI and WebGIS platform mitigating Urban Heat Islands.",
+    date: "October 28, 2026",
+    category: "News Press",
+    link: "https://www.deccanchronicle.com/southern-states/telangana/2-jntuh-students-win-first-prize-at-asian-conference-on-remote-sensing-1999489",
+    color: "cyan",
+  },
+  {
     title: "జేఎన్‌టీయూ విద్యార్థులకు స్వర్ణపథకం — ‘కూల్ సిటీ ఏఐ’ (ACRS 2026)",
     source: "Eenadu (ఈనాడు) — Hyderabad Edition",
     excerpt: "Prominently featured in Eenadu print edition (Page 9): Reports how JNTUH B.Tech Geoinformatics final year students Shiva Kumar Induri and M. Akhil Kumar won the 1st Place Gold Prize (₹25,000 cash award) at the 47th Asian Conference on Remote Sensing (ACRS 2026) in New Delhi for their innovation project ‘CoolCity AI’ in the ISRS I-CON contest.",
