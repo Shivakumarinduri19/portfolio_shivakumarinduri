@@ -146,4 +146,40 @@ The system uses advanced computer vision libraries (such as MediaPipe and OpenCV
     ],
     period: "2025",
   },
+  {
+    id: "4",
+    slug: "spatial-statistics-assistant",
+    title: "Spatial Statistics Assistant",
+    subtitle: "Official QGIS Plugin (ID: 7190 • 80+ Downloads)",
+    description:
+      "Perform descriptive statistical analysis on vector datasets through an intuitive graphical interface directly inside QGIS (80+ official plugin repository downloads).",
+    longDescription: `Spatial Statistics Assistant is an official, published QGIS plugin (Plugin ID: 7190) hosted on the QGIS Python Plugins Repository with 80+ downloads from GIS practitioners worldwide.
+
+Designed to streamline exploratory spatial data analysis (ESDA), the plugin provides an intuitive PyQt graphical interface inside QGIS for performing descriptive statistical analysis on vector layer attributes without writing boilerplate scripts.
+
+Users can select loaded vector layers and numeric fields to rapidly compute summary metrics—including mean, median, standard deviation, variance, range, and distribution summaries—accelerating GIS quality control and spatial research workflows.`,
+    category: "QGIS Plugin",
+    tags: ["QGIS Plugin", "PyQGIS", "Spatial Statistics", "Vector Analysis", "Plugin ID 7190"],
+    techStack: ["Python", "PyQGIS", "PyQt5", "QGIS API", "Vector GIS"],
+    status: "Completed",
+    featured: true,
+    image: "/images/projects/spatial-statistics-assistant.jpg",
+    demoUrl: "https://plugins.qgis.org/plugins/spatial_statistics_assistant_plugin/",
+    location: { lat: 17.385, lng: 78.4867, label: "QGIS Official Repository" },
+    datasets: [
+      "QGIS Vector Layers (Shapefile, GeoPackage, GeoJSON, PostGIS)",
+      "Numeric Attribute Tables & Spatial Feature Collections",
+    ],
+    objectives: [
+      "Perform descriptive statistical analysis on vector datasets through an intuitive graphical interface",
+      "Eliminate manual scripting overhead for rapid exploratory spatial data analysis inside QGIS",
+      "Package and publish a production-ready plugin on the official QGIS Plugins Repository",
+    ],
+    results: [
+      "Published officially on QGIS Plugins Repository (Plugin ID: 7190)",
+      "Surpassed 80+ downloads by GIS analysts and researchers",
+      "Streamlined vector attribute statistical summaries with one-click GUI workflows",
+    ],
+    period: "2026",
+  },
 ];

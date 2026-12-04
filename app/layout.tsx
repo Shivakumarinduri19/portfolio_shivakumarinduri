@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import BackToTop from "@/components/ui/BackToTop";
+import LayoutShell from "@/components/layout/LayoutShell";
 
 export const metadata: Metadata = {
   title: "Shiva Kumar Induri | GeoAI & Geoinformatics Specialist Portfolio",
@@ -45,22 +43,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark h-full scroll-smooth" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+    <html lang="en" className="h-full scroll-smooth" style={{ colorScheme: "light" }} suppressHydrationWarning>
       <body
-        className="min-h-full flex flex-col bg-[#030712] text-[#f8fafc] font-sans antialiased selection:bg-cyan-500/25 selection:text-white"
+        className="min-h-full flex flex-col bg-[#f0f7ff] text-slate-900 font-sans antialiased selection:bg-blue-500/20 selection:text-slate-900"
       >
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          {/* Floating Glass Navbar */}
-          <Navbar />
-
-          {/* Main page content */}
-          <main className="flex-grow">{children}</main>
-
-          {/* Site Footer */}
-          <Footer />
-
-          {/* Back to top floating trigger */}
-          <BackToTop />
+        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false}>
+          <LayoutShell>{children}</LayoutShell>
         </ThemeProvider>
       </body>
     </html>
